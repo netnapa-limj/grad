@@ -7,12 +7,12 @@
 <title>ยินดีด้วยนะ บัณฑิต</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chonburi&family=Sarabun:wght@300;400;600&family=Mali:wght@600&family=UnifrakturMaguntia&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chonburi&family=Sarabun:wght@300;400;600&family=Prompt:wght@400;500&family=UnifrakturMaguntia&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
 <style>
 /* VOICE: gothic lolita; black on black, white lace, satin bows, a whisper of blood red
    IDEA: a black Victorian dress laid flat: lace hems, doily, cameo brooch, ribbon, pearls
    PICTURE: the friend's photo as a cameo brooch inside a big white lace doily, crowned by a bow and mortarboard
-   COLOUR and TYPE: #070607 black, damask in charcoal, ivory lace #f1ece6, red #8f1022 only for wax, roses and ribbon tips; UnifrakturMaguntia / Chonburi / Sarabun / Mali
+   COLOUR and TYPE: #070607 black, damask in charcoal, ivory lace #f1ece6, red #8f1022 only for wax, roses and ribbon tips; UnifrakturMaguntia / Chonburi / Sarabun / Prompt
    LAYOUT: one column; lace hem top, envelope -> cameo -> letter between lace panels -> lace-edged photos -> tiered ruffle hem at the end */
 :root{color-scheme:dark;--bg:#070607;--char:#151214;--lace:#f1ece6;--grey:#8d8487;--red:#8f1022}
 *{box-sizing:border-box;min-width:0}
@@ -67,7 +67,7 @@ h1,h2{font-family:Chonburi,Sarabun,serif;font-weight:400;line-height:1.15;text-w
 .letter h2{font-size:24px;text-align:center;margin-bottom:16px}
 .letter p{margin:0 0 14px}
 .letter .bow{position:absolute;top:-30px;left:50%;width:100px;transform:translateX(-50%)}
-.sign{text-align:right;font:600 22px Mali,Sarabun,sans-serif;margin-top:6px;letter-spacing:.01em}
+.sign{text-align:right;font:500 20px Prompt,Sarabun,sans-serif;margin-top:8px;letter-spacing:.03em}
 .sign::before{content:"";display:inline-block;width:10px;height:10px;background:var(--red);transform:rotate(45deg);margin-right:10px;vertical-align:middle}
 
 /* memories */
@@ -86,6 +86,14 @@ h1,h2{font-family:Chonburi,Sarabun,serif;font-weight:400;line-height:1.15;text-w
 .nav{display:flex;justify-content:center;gap:14px}
 .nav button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(241,236,230,.45);background:#000;color:var(--lace);font-size:22px;cursor:pointer}
 .nav button:focus-visible{outline:2px solid var(--lace);outline-offset:3px}
+
+/* our graduation-day photo */
+.usPic{position:relative;margin:30px auto 0;max-width:420px}
+.usPic .scal{transform:rotate(-1.5deg)}
+.usPic img,.usPic .ph{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.usBow{position:absolute;top:-28px;left:50%;width:96px;transform:translateX(-50%);z-index:2}
+.usPic figcaption{margin-top:14px;font:400 16px Prompt,Sarabun,sans-serif;color:var(--lace)}
+.usPic figcaption:empty{display:none}
 
 /* wishes */
 .wishes{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:0}
@@ -227,6 +235,16 @@ h1,h2{font-family:Chonburi,Sarabun,serif;font-weight:400;line-height:1.15;text-w
     <p class="sign" id="from"></p>
   </article>
 
+  <section class="sec us" id="us" aria-labelledby="usT" hidden>
+    <h2 id="usT">ความทรงจำของเรา</h2>
+    <p id="usSub"></p>
+    <figure class="usPic">
+      <svg class="usBow" viewBox="0 0 120 72" aria-hidden="true"><use href="#bow"/></svg>
+      <div class="scal"><div class="in" id="usImg"></div></div>
+      <figcaption id="usCap"></figcaption>
+    </figure>
+  </section>
+
   <section class="sec" aria-labelledby="mem">
     <h2 id="mem">อัลบั้ม</h2>
     <p>ปัดดูรูปได้เลย</p>
@@ -266,7 +284,7 @@ h1,h2{font-family:Chonburi,Sarabun,serif;font-weight:400;line-height:1.15;text-w
 <script>
 {
 /* ข้อมูลของแต่ละคนอยู่ใน people.js  ลิงก์: index.html?to=รหัส */
-const P = window.PEOPLE || {}, D = {closing: 'Forever yours', galleryTitle: 'อัลบั้มของ{name}', ...(window.DEFAULTS || {})}, S = window.SPECIAL || {};
+const P = window.PEOPLE || {}, D = {closing: 'Forever yours', galleryTitle: 'อัลบั้มของ{name}', usSub: 'วันรับปริญญาของ{name}', ...(window.DEFAULTS || {})}, S = window.SPECIAL || {};
 const key = (new URLSearchParams(location.search).get('to') || '').trim().toLowerCase();
 const raw = P[key];
 const names = raw ? [].concat(raw.name) : [];
@@ -321,6 +339,13 @@ $('coverTo').textContent = 'ถึง ' + who;
 $('heroPhoto').innerHTML = img(CARD.heroPhoto, 'รูป ' + who);
 $('message').innerHTML = CARD.message.map(p => `<p>${esc(p)}</p>`).join('');
 $('mem').textContent = CARD.galleryTitle;
+/* รูปคู่วันรับปริญญา: ซ่อนไว้จนกว่าจะใส่รูปใน people.js */
+if (CARD.usPhoto) {
+  $('us').hidden = false;
+  $('usImg').innerHTML = img(CARD.usPhoto, 'รูปคู่กับ' + who + ' วันรับปริญญา');
+  $('usSub').textContent = CARD.usSub || '';
+  $('usCap').textContent = CARD.usCaption || '';
+}
 $('rail').innerHTML = CARD.photos.map((p, i) => `<figure><div class="scal"><div class="in">${img(p.src, p.caption || who + ' ' + (i + 1))}</div></div>${p.caption ? `<figcaption>${esc(p.caption)}</figcaption>` : ''}</figure>`).join('');
 const rose = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rose"/></svg>';
 $('wishes').innerHTML = CARD.wishes.map(w => `<li>${rose}<span>${esc(w)}</span></li>`).join('');
