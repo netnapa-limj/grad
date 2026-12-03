@@ -76,12 +76,12 @@ h1,h2{font-family:Chonburi,Sarabun,serif;font-weight:400;line-height:1.15;text-w
 .sec p{margin:2px 0 0;color:var(--grey);font-size:14px}
 .rail{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 18px 30px;margin:0 -18px;scrollbar-width:none}
 .rail::-webkit-scrollbar{display:none}
-.rail figure{flex:0 0 70%;scroll-snap-align:center;margin:0}
+.rail figure{flex:0 0 66%;scroll-snap-align:center;margin:0}
 .scal{background:var(--lace);padding:14px;
   -webkit-mask:radial-gradient(circle 8px at 8px 8px,#000 98%,transparent) -8px -8px/16px 16px round,linear-gradient(#000 0 0) 50%/calc(100% - 16px) calc(100% - 16px) no-repeat;
   mask:radial-gradient(circle 8px at 8px 8px,#000 98%,transparent) -8px -8px/16px 16px round,linear-gradient(#000 0 0) 50%/calc(100% - 16px) calc(100% - 16px) no-repeat}
 .scal .in{background:#000;padding:6px}
-.rail img,.rail .ph{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.rail img,.rail .ph{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
 .rail figcaption{margin-top:12px;font-size:14px;text-align:center;color:var(--lace)}
 .nav{display:flex;justify-content:center;gap:14px}
 .nav button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(241,236,230,.45);background:#000;color:var(--lace);font-size:22px;cursor:pointer}
@@ -228,10 +228,10 @@ h1,h2{font-family:Chonburi,Sarabun,serif;font-weight:400;line-height:1.15;text-w
   </article>
 
   <section class="sec" aria-labelledby="mem">
-    <h2 id="mem">ความทรงจำของเรา</h2>
+    <h2 id="mem">อัลบั้ม</h2>
     <p>ปัดดูรูปได้เลย</p>
   </section>
-  <div class="rail" id="rail" tabindex="0" aria-label="รูปความทรงจำ"></div>
+  <div class="rail" id="rail" tabindex="0" aria-label="อัลบั้มรูป"></div>
   <div class="nav"><button id="prev" aria-label="รูปก่อนหน้า">‹</button><button id="next" aria-label="รูปถัดไป">›</button></div>
 
   <section class="sec" aria-labelledby="wh">
@@ -266,7 +266,7 @@ h1,h2{font-family:Chonburi,Sarabun,serif;font-weight:400;line-height:1.15;text-w
 <script>
 {
 /* ข้อมูลของแต่ละคนอยู่ใน people.js  ลิงก์: index.html?to=รหัส */
-const P = window.PEOPLE || {}, D = {closing: 'Forever yours', ...(window.DEFAULTS || {})}, S = window.SPECIAL || {};
+const P = window.PEOPLE || {}, D = {closing: 'Forever yours', galleryTitle: 'อัลบั้มของ{name}', ...(window.DEFAULTS || {})}, S = window.SPECIAL || {};
 const key = (new URLSearchParams(location.search).get('to') || '').trim().toLowerCase();
 const raw = P[key];
 const names = raw ? [].concat(raw.name) : [];
@@ -320,7 +320,8 @@ $('closing').textContent = CARD.closing;
 $('coverTo').textContent = 'ถึง ' + who;
 $('heroPhoto').innerHTML = img(CARD.heroPhoto, 'รูป ' + who);
 $('message').innerHTML = CARD.message.map(p => `<p>${esc(p)}</p>`).join('');
-$('rail').innerHTML = CARD.photos.map(p => `<figure><div class="scal"><div class="in">${img(p.src, p.caption)}</div></div><figcaption>${esc(p.caption)}</figcaption></figure>`).join('');
+$('mem').textContent = CARD.galleryTitle;
+$('rail').innerHTML = CARD.photos.map((p, i) => `<figure><div class="scal"><div class="in">${img(p.src, p.caption || who + ' ' + (i + 1))}</div></div>${p.caption ? `<figcaption>${esc(p.caption)}</figcaption>` : ''}</figure>`).join('');
 const rose = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rose"/></svg>';
 $('wishes').innerHTML = CARD.wishes.map(w => `<li>${rose}<span>${esc(w)}</span></li>`).join('');
 }
